@@ -16,7 +16,6 @@
 
 """
 
-import matplotlib.cm as cm
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -39,28 +38,24 @@ MySource.validate_all(MyRule)
 r = []
 theta = []
 colors = []
-dt = 2 * np.pi / MySource.result_no
 dr = 0.02
-ts = 0
 
-for col in MySource.results:
-    ts = ts + dt
+# WikiDataSource stores validated columns under the first table's frame number.
+columns = MySource.results[0]
+for index, points in enumerate(columns.values(), start=1):
+    ts = 2 * np.pi * index / len(columns)
     rs = 0.1
-    if MySource.results[col] is not None:
-        for point in MySource.results[col]:
-            rs = rs + dr
-            r.append(rs)
-            theta.append(ts)
-            if point == np.True_:
-                colors.append('azure')
-            else:
-                colors.append('greenyellow')
+    for point in points:
+        rs = rs + dr
+        r.append(rs)
+        theta.append(ts)
+        colors.append('azure' if point else 'greenyellow')
 
 fig = plt.figure(facecolor='#0B0050')
 fig.suptitle('OpenCPM::DQToolkit', fontsize=20, color='azure')
 ax = fig.add_subplot(111, polar=True, facecolor='#0B0050')
 ax.set_xticklabels([])
 ax.set_yticklabels([])
-c = plt.scatter(theta, r, c=colors, s=2, cmap=cm.hsv)
+c = plt.scatter(theta, r, c=colors, s=2)
 c.set_alpha(0.75)
 plt.savefig('Test.png', facecolor='#0B0050')

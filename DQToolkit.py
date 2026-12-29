@@ -309,8 +309,8 @@ class Rule(object):
             msg = "Empty Series"
             return msg, result
         else:
-            rule = getattr(Rule, self.active_rule)
-            result = series.apply(rule, args=self.active_rule_args)
+            rule = getattr(self, self.active_rule)
+            result = series.apply(rule, args=self.active_rule_args or ())
             result_list = list(result.values)
             print(result_list)
             # Check that the rule application is valid
@@ -360,7 +360,7 @@ class Rule(object):
             else:
                 return False
         else:
-            return [np.NaN]
+            return np.nan
 
     def InRange(self, x, *args):
         a = args[0]
